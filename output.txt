@@ -1,0 +1,44 @@
+test_add_and_check_reservation (__main__.TestDataManager.test_add_and_check_reservation) ... ok
+test_format_reservations (__main__.TestDataManager.test_format_reservations) ... ok
+test_detect_intent_reservation (__main__.TestTextProcessor.test_detect_intent_reservation) ... ok
+test_detect_intent_unknown (__main__.TestTextProcessor.test_detect_intent_unknown) ... ok
+test_extract_entities_complete (__main__.TestTextProcessor.test_extract_entities_complete) ... ok
+test_extract_entities_invalid_hour (__main__.TestTextProcessor.test_extract_entities_invalid_hour) ... ok
+test_remove_stop_words (__main__.TestTextProcessor.test_remove_stop_words) ... ok
+test_tokenize (__main__.TestTextProcessor.test_tokenize) ... FAIL
+test_typo_correction (__main__.TestTextProcessor.test_typo_correction) ... ok
+
+======================================================================
+FAIL: test_tokenize (__main__.TestTextProcessor.test_tokenize)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/iheb/Desktop/dev/chatbot/test_chatbot.py", line 13, in test_tokenize
+    self.assertEqual(tokens, expected)
+AssertionError: Lists differ: ['bon[17 chars]drais', 'reserver', 'une', 'salle', 's', 'il', 'vous', 'plait'] != ['bon[17 chars]drais', 'reserver', 'une', 'salle', 'sil', 'vous', 'plait']
+
+First differing element 6:
+'s'
+'sil'
+
+First list contains 1 additional elements.
+First extra element 9:
+'plait'
+
+  ['bonjour',
+   'je',
+   'voudrais',
+   'reserver',
+   'une',
+   'salle',
+-  's',
+-  'il',
++  'sil',
+?   +
+
+   'vous',
+   'plait']
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.004s
+
+FAILED (failures=1)

@@ -1,0 +1,659 @@
+<table>
+  <thead>
+    <tr>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Dépôt</td>
+    </tr>
+    <tr>
+      <td>Dossier</td>
+      <td>chatbot/</td>
+    </tr>
+    <tr>
+      <td>Fichiers requis</td>
+      <td>bot.py, text_processor.py, data_manager.py (étape IX), README.md</td>
+    </tr>
+    <tr>
+
+    </tr>
+
+  </tbody>
+</table>
+<h1 data-section="goals" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">◎</span><span class="section-label">Objectifs</span></span><span class="section-text">Objectif
+    du projet</span></h1>
+<p>Créer un chatbot conversationnel en construisant un système de traitement de texte étape par étape, en utilisant
+  uniquement de l'algorithmique simple (sans machine learning).</p>
+<h1 data-section="project" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">▶</span><span class="section-label">Cahier des charges du projet</span></span><span
+    class="section-text">Consignes</span></h1>
+<p>Vous allez créer un <strong>chatbot conversationnel</strong> en construisant progressivement un <strong>système de
+    traitement de texte</strong>.</p>
+<p>Chaque étape améliore la précédente. À la fin, vous aurez un chatbot fonctionnel qui comprend les messages et répond
+  intelligemment.</p>
+<p>Le choix du thème est libre : FAQ d'école, assistant de réservation, bot d'information, quiz interactif, ou toute
+  autre idée utile.</p>
+<p>Le projet est ouvert pour vous pousser à la <strong>réflexion algorithmique</strong> et à <strong>prendre des
+    décisions</strong> sur l'architecture.</p>
+<p>Organisation :</p>
+<ul>
+  <li>Lisez <strong>tout le sujet</strong> avant de commencer</li>
+  <li>Poussez régulièrement sur votre dépôt Git</li>
+  <li>Commitez avec des messages clairs</li>
+  <li>Testez votre code à chaque étape</li>
+</ul>
+<h1 data-section="warning" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">⚠</span><span class="section-label">Attention</span></span><span
+    class="section-text">Attention</span></h1>
+<ul>
+  <li>Les tokens et clés API ne doivent <strong>JAMAIS</strong> être committés sur Git</li>
+  <li>Utilisez des variables d'environnement (fichier <code>.env</code>) si besoin</li>
+  <li>Le bot doit fonctionner en démonstration live</li>
+  <li>Chaque étape doit utiliser le résultat de la précédente</li>
+</ul>
+<h1 data-section="exercise" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">➤</span><span class="section-label">Exercice</span></span><span class="section-text">Étape I :
+    Tokenization - Découper les messages en mots</span></h1>
+<p><strong>Objectif</strong> : Transformer un message en liste de mots propres</p>
+<p>Créez un programme Python qui prend un message et le découpe en mots (tokens).</p>
+<p>Le programme doit :</p>
+<ul>
+  <li>Découper le texte en mots</li>
+  <li>Supprimer la ponctuation</li>
+  <li>Convertir en minuscules</li>
+  <li>Gérer les espaces multiples</li>
+</ul>
+<p><strong>Exemple d'utilisation :</strong></p>
+<div class="code-block" data-lang="python" data-lines="6">
+  <div class="code-header">
+    <div class="code-meta"><span class="code-dots"><span></span><span></span><span></span></span><span
+        class="code-lang">PYTHON</span><span class="code-count">6 lignes</span></div>
+    <div class="code-actions"><button type="button" class="code-copy" aria-label="Copier le code">Copier</button></div>
+  </div>
+  <pre class="line-numbers"><code class="language-python">&gt; Bonjour !&nbsp;Je voudrais réserver une&nbsp;salle, s'il vous plaît.
+
+Étape 1 - Tokenization:
+&nbsp;Input: "Bonjour !&nbsp;Je voudrais réserver une&nbsp;salle, s'il vous plaît."
+&nbsp;Nettoyage: "bonjour je voudrais reserver une salle sil vous plait"
+&nbsp;Tokens: ['bonjour', 'je', 'voudrais', 'reserver', 'une', 'salle', 'sil', 'vous', 'plait']</code></pre>
+</div>
+<p><strong>Conseils :</strong></p>
+<ul>
+  <li>Utilisez le module <code>string</code> pour la ponctuation</li>
+  <li>La méthode <code>.split()</code> découpe sur les espaces</li>
+  <li>Pensez aux accents (é → e)</li>
+</ul>
+<p><strong>Fichier :</strong> <code>text_processor.py</code> avec une fonction <code>tokenize(text)</code></p>
+<h1 data-section="info" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">ℹ</span><span class="section-label">Info</span></span><span
+    class="section-text">Ressources</span></h1>
+<ul>
+  <li><a href="https://docs.python.org/3/library/string.html">https://docs.python.org/3/library/string.html</a></li>
+  <li><a
+      href="https://docs.python.org/3/library/stdtypes.html#str.split">https://docs.python.org/3/library/stdtypes.html#str.split</a>
+  </li>
+</ul>
+<h1 data-section="exercise" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">➤</span><span class="section-label">Exercice</span></span><span class="section-text">Étape II :
+    Stop Words - Filtrer les mots inutiles</span></h1>
+<p><strong>Objectif</strong> : Supprimer les mots qui n'apportent pas de sens</p>
+<p>Enrichissez votre programme pour supprimer les "stop words" (mots vides).</p>
+<p>Le programme doit :</p>
+<ul>
+  <li>Prendre la liste de tokens de l'étape 1</li>
+  <li>Supprimer les mots inutiles (le, la, les, un, une, de, du, je, tu, etc.)</li>
+  <li>Garder uniquement les mots porteurs de sens</li>
+</ul>
+<p><strong>Exemple d'utilisation :</strong></p>
+<div class="code-block" data-lang="python" data-lines="6">
+  <div class="code-header">
+    <div class="code-meta"><span class="code-dots"><span></span><span></span><span></span></span><span
+        class="code-lang">PYTHON</span><span class="code-count">6 lignes</span></div>
+    <div class="code-actions"><button type="button" class="code-copy" aria-label="Copier le code">Copier</button></div>
+  </div>
+  <pre class="line-numbers"><code class="language-python">&gt; Je voudrais réserver une salle demain
+
+Étape 2 - Stop Words:
+&nbsp;Input (étape 1): ['je', 'voudrais', 'reserver', 'une', 'salle', 'demain']
+&nbsp;Stop words: ['je', 'une']
+&nbsp;Output: ['voudrais', 'reserver', 'salle', 'demain']</code></pre>
+</div>
+<p><strong>Conseils :</strong></p>
+<ul>
+  <li>Créez une liste STOP_WORDS = ['le', 'la', 'les', 'un', 'une', 'de', 'du', 'je', 'tu', 'il', 'elle', ...]</li>
+  <li>Minimum 30 stop words français</li>
+  <li>Utilisez une liste en compréhension pour filtrer</li>
+</ul>
+<p><strong>Fichier :</strong> Ajoutez une fonction <code>remove_stop_words(tokens)</code> dans
+  <code>text_processor.py</code></p>
+<h1 data-section="info" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">ℹ</span><span class="section-label">Info</span></span><span
+    class="section-text">Ressources</span></h1>
+<ul>
+  <li><a
+      href="https://fr.wiktionary.org/wiki/Annexe:Mots_vides_en_fran%C3%A7ais">https://fr.wiktionary.org/wiki/Annexe:Mots_vides_en_fran%C3%A7ais</a>
+  </li>
+</ul>
+<h1 data-section="exercise" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">➤</span><span class="section-label">Exercice</span></span><span class="section-text">Étape III
+    : Détection d'intent par mots-clés</span></h1>
+<p><strong>Objectif</strong> : Identifier l'intention de l'utilisateur</p>
+<p>Créez un système qui devine ce que l'utilisateur veut faire en cherchant des mots-clés.</p>
+<p>Le programme doit :</p>
+<ul>
+  <li>Prendre les tokens filtrés de l'étape 2</li>
+  <li>Chercher des mots-clés pour chaque "intent" (intention)</li>
+  <li>Retourner l'intent le plus probable avec un score</li>
+</ul>
+<p><strong>Exemple d'utilisation :</strong></p>
+<div class="code-block" data-lang="python" data-lines="11">
+  <div class="code-header">
+    <div class="code-meta"><span class="code-dots"><span></span><span></span><span></span></span><span
+        class="code-lang">PYTHON</span><span class="code-count">11 lignes</span></div>
+    <div class="code-actions"><button type="button" class="code-copy" aria-label="Copier le code">Copier</button></div>
+  </div>
+  <pre class="line-numbers"><code class="language-python">&gt; Je voudrais réserver une salle demain
+
+Étape 3 - Intent Detection:
+&nbsp;Input (étape 2): ['voudrais', 'reserver', 'salle', 'demain']
+
+&nbsp;Recherche dans les intents:
+&nbsp;- RESERVATION: mots-clés ['reserver', 'reservation', 'book'] → 1 match ('reserver')
+&nbsp;- HORAIRES: mots-clés ['horaire', 'ouvert', 'ferme'] → 0 match
+&nbsp;- ANNULATION: mots-clés ['annuler', 'supprimer'] → 0 match
+
+&nbsp;Output: RESERVATION (score: 1/4 = 0.25)</code></pre>
+</div>
+<p><strong>Conseils :</strong></p>
+<ul>
+  <li>Créez un dictionnaire d'intents :</li>
+</ul>
+<div class="code-block" data-lang="python" data-lines="6">
+  <div class="code-header">
+    <div class="code-meta"><span class="code-dots"><span></span><span></span><span></span></span><span
+        class="code-lang">PYTHON</span><span class="code-count">6 lignes</span></div>
+    <div class="code-actions"><button type="button" class="code-copy" aria-label="Copier le code">Copier</button></div>
+  </div>
+  <pre class="line-numbers"><code class="language-python">INTENTS = {
+&nbsp;&nbsp;'RESERVATION': ['reserver', 'reservation', 'book', 'prendre'],
+&nbsp;&nbsp;'HORAIRES': ['horaire', 'ouvert', 'ferme', 'heure'],
+&nbsp;&nbsp;'ANNULATION': ['annuler', 'supprimer', 'cancel'],
+&nbsp;&nbsp;# etc.
+}</code></pre>
+</div>
+<ul>
+  <li>Score = nombre de mots-clés trouvés / nombre total de tokens</li>
+  <li>Si aucun match, retournez 'UNKNOWN'</li>
+</ul>
+<p><strong>Fichier :</strong> Ajoutez une fonction <code>detect_intent(tokens)</code> dans
+  <code>text_processor.py</code></p>
+<h1 data-section="exercise" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">➤</span><span class="section-label">Exercice</span></span><span class="section-text">Étape IV :
+    Extraction d'entités par regex</span></h1>
+<p><strong>Objectif</strong> : Extraire les informations importantes (dates, heures, noms, etc.)</p>
+<p>Ajoutez un système qui extrait les entités du message original avec des expressions régulières.</p>
+<p>Le programme doit :</p>
+<ul>
+  <li>Chercher des patterns spécifiques dans le message original</li>
+  <li>Extraire : dates (demain, lundi, 12/01), heures (14h, 14h30), emails, numéros</li>
+</ul>
+<p><strong>Exemple d'utilisation :</strong></p>
+<div class="code-block" data-lang="python" data-lines="17">
+  <div class="code-header">
+    <div class="code-meta"><span class="code-dots"><span></span><span></span><span></span></span><span
+        class="code-lang">PYTHON</span><span class="code-count">17 lignes</span></div>
+    <div class="code-actions"><button type="button" class="code-copy" aria-label="Copier le code">Copier</button></div>
+  </div>
+  <pre class="line-numbers"><code class="language-python">&gt; Je veux réserver pour demain à 14h30 pour Marc Dupont (marc@email.com)
+
+Étape 4 - Entity Extraction:
+&nbsp;Input (message original): "Je veux réserver pour demain à 14h30 pour Marc Dupont (marc@email.com)"
+
+&nbsp;Extraction avec regex:
+&nbsp;- DATE: "demain" (pattern: demain|aujourd'hui|lundi|mardi|...)
+&nbsp;- HEURE: "14h30" (pattern: \d{1,2}h\d{2}?)
+&nbsp;- NOM: "Marc Dupont" (pattern: [A-Z][a-z]+ [A-Z][a-z]+)
+&nbsp;- EMAIL: "marc@email.com" (pattern: \S+@\S+)
+
+&nbsp;Output: {
+&nbsp;&nbsp;'date': 'demain',
+&nbsp;&nbsp;'heure': '14h30',
+&nbsp;&nbsp;'nom': 'Marc Dupont',
+&nbsp;&nbsp;'email': 'marc@email.com'
+&nbsp;}</code></pre>
+</div>
+<p><strong>Conseils :</strong></p>
+<ul>
+  <li>Utilisez le module <code>re</code> (expressions régulières)</li>
+  <li>Patterns utiles :<br>&nbsp;- Heure : <code>r'\d{1,2}h\d{0,2}'</code><br>&nbsp;- Email :
+    <code>r'\S+@\S+\.\S+'</code><br>&nbsp;- Date relative :
+    <code>r'(demain|aujourd\'?hui|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)'</code></li>
+  <li>Testez vos regex sur <a href="https://regex101.com/">https://regex101.com/</a></li>
+</ul>
+<p><strong>Fichier :</strong> Ajoutez une fonction <code>extract_entities(text)</code> dans
+  <code>text_processor.py</code></p>
+<h1 data-section="info" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">ℹ</span><span class="section-label">Info</span></span><span
+    class="section-text">Ressources</span></h1>
+<ul>
+  <li><a href="https://docs.python.org/3/library/re.html">https://docs.python.org/3/library/re.html</a></li>
+  <li><a href="https://regex101.com/">https://regex101.com/</a></li>
+</ul>
+<h1 data-section="exercise" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">➤</span><span class="section-label">Exercice</span></span><span class="section-text">Étape V :
+    Système de réponses par templates</span></h1>
+<p><strong>Objectif</strong> : Générer des réponses adaptées à l'intent et aux entités</p>
+<p>Créez un système qui génère des réponses en fonction de l'intent détecté et des entités extraites.</p>
+<p>Le programme doit :</p>
+<ul>
+  <li>Avoir des templates de réponses pour chaque intent</li>
+  <li>Insérer les entités dans les templates</li>
+  <li>Gérer les cas où des entités manquent</li>
+</ul>
+<p><strong>Exemple d'utilisation :</strong></p>
+<div class="code-block" data-lang="python" data-lines="12">
+  <div class="code-header">
+    <div class="code-meta"><span class="code-dots"><span></span><span></span><span></span></span><span
+        class="code-lang">PYTHON</span><span class="code-count">12 lignes</span></div>
+    <div class="code-actions"><button type="button" class="code-copy" aria-label="Copier le code">Copier</button></div>
+  </div>
+  <pre class="line-numbers"><code class="language-python">&gt; Je veux réserver pour demain à 14h
+
+Étape 5 - Response Generation:
+&nbsp;Intent: RESERVATION
+&nbsp;Entities: {date: 'demain', heure: '14h'}
+
+&nbsp;Template pour RESERVATION:
+&nbsp;"Réservation confirmée pour {date} à {heure}"
+
+&nbsp;Entities manquantes: ['salle'] (optionnel)
+
+&nbsp;Response: "Réservation confirmée pour demain à 14h. Quelle salle souhaitez-vous ?"</code></pre>
+</div>
+<p><strong>Conseils :</strong></p>
+<ul>
+  <li>Créez un dictionnaire de templates :</li>
+</ul>
+<div class="code-block" data-lang="python" data-lines="10">
+  <div class="code-header">
+    <div class="code-meta"><span class="code-dots"><span></span><span></span><span></span></span><span
+        class="code-lang">PYTHON</span><span class="code-count">10 lignes</span></div>
+    <div class="code-actions"><button type="button" class="code-copy" aria-label="Copier le code">Copier</button></div>
+  </div>
+  <pre class="line-numbers"><code class="language-python">RESPONSES = {
+&nbsp;&nbsp;'RESERVATION': {
+&nbsp;&nbsp;&nbsp;&nbsp;'complete': "Réservation confirmée pour {date} à {heure} en salle {salle}",
+&nbsp;&nbsp;&nbsp;&nbsp;'partial': "Réservation pour {date} à {heure}. Quelle salle ?",
+&nbsp;&nbsp;&nbsp;&nbsp;'missing': "Pour réserver, j'ai besoin de la date et l'heure."
+&nbsp;&nbsp;},
+&nbsp;&nbsp;'HORAIRES': {
+&nbsp;&nbsp;&nbsp;&nbsp;'default': "Nous sommes ouverts de 9h à 18h du lundi au vendredi."
+&nbsp;&nbsp;}
+}</code></pre>
+</div>
+<ul>
+  <li>Utilisez <code>.format()</code> pour insérer les entités</li>
+</ul>
+<p><strong>Fichier :</strong> Ajoutez une fonction <code>generate_response(intent, entities)</code> dans
+  <code>text_processor.py</code></p>
+<h1 data-section="exercise" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">➤</span><span class="section-label">Exercice</span></span><span class="section-text">Étape VI :
+    Bot conversationnel en ligne de commande</span></h1>
+<p><strong>Objectif</strong> : Assembler toutes les étapes dans un bot fonctionnel</p>
+<p>Créez le fichier <code>bot.py</code> qui utilise toutes vos fonctions pour faire un chatbot interactif.</p>
+<p>Le bot doit :</p>
+<ul>
+  <li>Lire les messages en boucle</li>
+  <li>Passer par toutes les étapes (1→2→3→4→5)</li>
+  <li>Afficher les réponses</li>
+  <li>Permettre de quitter avec <code>/quit</code></li>
+</ul>
+<p><strong>Exemple d'utilisation :</strong></p>
+<div class="code-block" data-lang="bash" data-lines="21">
+  <div class="code-header">
+    <div class="code-meta"><span class="code-dots"><span></span><span></span><span></span></span><span
+        class="code-lang">BASH</span><span class="code-count">21 lignes</span></div>
+    <div class="code-actions"><button type="button" class="code-copy" aria-label="Copier le code">Copier</button></div>
+  </div>
+  <pre class="line-numbers"><code class="language-bash">$ python bot.py
+
+=== ChatBot Démarré ===
+Tapez /quit pour quitter
+
+&gt; Bonjour
+Bot: Bonjour ! Comment puis-je vous aider ?
+
+&gt; Je voudrais réserver une salle demain à 14h
+[Étape 1] Tokens: ['voudrais', 'reserver', 'salle', 'demain', '14h']
+[Étape 2] Filtrés: ['voudrais', 'reserver', 'salle', 'demain', '14h']
+[Étape 3] Intent: RESERVATION (0.4)
+[Étape 4] Entities: {date: 'demain', heure: '14h'}
+[Étape 5] Response générée
+Bot: Réservation pour demain à 14h. Quelle salle souhaitez-vous ? (A, B ou C)
+
+&gt; Salle A
+Bot: Parfait ! Réservation confirmée : Salle A, demain à 14h.
+
+&gt; /quit
+Au revoir !</code></pre>
+</div>
+<p><strong>Conseils :</strong></p>
+<ul>
+  <li>Utilisez une boucle <code>while True:</code></li>
+  <li>Affichez les étapes si mode debug activé</li>
+  <li>Gérez les erreurs (messages vides, etc.)</li>
+</ul>
+<p><strong>Fichier :</strong> <code>bot.py</code></p>
+<h1 data-section="exercise" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">➤</span><span class="section-label">Exercice</span></span><span class="section-text">Étape VII
+    : Amélioration - Contexte conversationnel</span></h1>
+<p><strong>Objectif</strong> : Mémoriser le contexte pour comprendre les messages suivants</p>
+<p>Ajoutez un système de mémoire pour que le bot se souvienne de la conversation.</p>
+<p>Le bot doit :</p>
+<ul>
+  <li>Stocker les entités précédentes dans un dictionnaire de contexte</li>
+  <li>Compléter les entités manquantes avec le contexte</li>
+  <li>Réinitialiser le contexte sur commande <code>/reset</code></li>
+</ul>
+<p><strong>Exemple d'utilisation :</strong></p>
+<div class="code-block" data-lang="bash" data-lines="18">
+  <div class="code-header">
+    <div class="code-meta"><span class="code-dots"><span></span><span></span><span></span></span><span
+        class="code-lang">BASH</span><span class="code-count">18 lignes</span></div>
+    <div class="code-actions"><button type="button" class="code-copy" aria-label="Copier le code">Copier</button></div>
+  </div>
+  <pre class="line-numbers"><code class="language-bash">&gt; Je veux réserver
+Bot: Pour quelle date ?
+
+&gt; Demain
+Contexte: {intent: 'RESERVATION', date: 'demain'}
+Bot: Et à quelle heure ?
+
+&gt; 14h
+Contexte: {intent: 'RESERVATION', date: 'demain', heure: '14h'}
+Bot: Quelle salle ? (A, B ou C)
+
+&gt; B
+Contexte complet: {intent: 'RESERVATION', date: 'demain', heure: '14h', salle: 'B'}
+Bot: Réservation confirmée : Salle B, demain à 14h
+
+&gt; /reset
+Contexte réinitialisé
+Bot: Contexte effacé. Comment puis-je vous aider ?</code></pre>
+</div>
+<p><strong>Conseils :</strong></p>
+<ul>
+  <li>Utilisez un dictionnaire <code>context = {}</code> global</li>
+  <li>Fusionnez les nouvelles entités avec <code>context.update(new_entities)</code></li>
+  <li>Définissez quand réinitialiser (après confirmation, sur /reset)</li>
+</ul>
+<p><strong>Fichier :</strong> Modifiez <code>bot.py</code></p>
+<h1 data-section="exercise" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">➤</span><span class="section-label">Exercice</span></span><span class="section-text">Étape VIII
+    : Amélioration - Gestion des erreurs et cas limites</span></h1>
+<p><strong>Objectif</strong> : Rendre le bot robuste face aux entrées inattendues</p>
+<p>Améliorez votre bot pour gérer les cas problématiques.</p>
+<p>Le bot doit gérer :</p>
+<ul>
+  <li>Messages vides ou trop courts</li>
+  <li>Messages avec fautes de frappe</li>
+  <li>Intents non reconnus (score trop faible)</li>
+  <li>Entités invalides (14h99, email mal formé)</li>
+  <li>Messages très longs</li>
+</ul>
+<p><strong>Exemple d'utilisation :</strong></p>
+<div class="code-block" data-lang="bash" data-lines="19">
+  <div class="code-header">
+    <div class="code-meta"><span class="code-dots"><span></span><span></span><span></span></span><span
+        class="code-lang">BASH</span><span class="code-count">19 lignes</span></div>
+    <div class="code-actions"><button type="button" class="code-copy" aria-label="Copier le code">Copier</button></div>
+  </div>
+  <pre class="line-numbers"><code class="language-bash">&gt;
+Bot: Message vide. Comment puis-je vous aider ?
+
+&gt; azerty
+[Intent: UNKNOWN (score: 0.0)]
+Bot: Je n'ai pas compris. Vous pouvez me demander de :
+&nbsp;&nbsp;&nbsp;- Réserver une salle
+&nbsp;&nbsp;&nbsp;- Consulter les horaires
+&nbsp;&nbsp;&nbsp;- Annuler une réservation
+
+&gt; je vx reserver dmain
+[Tokens avec fautes: ['vx', 'reserver', 'dmain']]
+[Correction automatique: 'vx'→'veux', 'dmain'→'demain']
+[Intent: RESERVATION (0.3)]
+Bot: Réservation pour demain. À quelle heure ?
+
+&gt; 25h99
+[Entité invalide: heure]
+Bot: L'heure "25h99" n'est pas valide. Format attendu : 14h ou 14h30</code></pre>
+</div>
+<p><strong>Conseils :</strong></p>
+<ul>
+  <li>Définissez un seuil de confiance minimum (ex: 0.2) pour accepter un intent</li>
+  <li>Créez un dictionnaire de corrections courantes : <code>{'vx': 'veux', 'dmain': 'demain'}</code></li>
+  <li>Validez les entités extraites (heure entre 0h et 23h59)</li>
+  <li>Message d'aide si UNKNOWN</li>
+</ul>
+<p><strong>Fichier :</strong> Modifiez <code>bot.py</code> et <code>text_processor.py</code></p>
+<h1 data-section="exercise" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">➤</span><span class="section-label">Exercice</span></span><span class="section-text">Étape IX :
+    Base de données simple</span></h1>
+<p><strong>Objectif</strong> : Sauvegarder les données du bot</p>
+<p>Ajoutez un système de sauvegarde simple pour mémoriser les réservations.</p>
+<p>Le bot doit :</p>
+<ul>
+  <li>Sauvegarder les réservations dans un fichier JSON</li>
+  <li>Charger les réservations au démarrage</li>
+  <li>Permettre de consulter les réservations avec <code>/list</code></li>
+  <li>Vérifier les conflits (salle déjà réservée)</li>
+</ul>
+<p><strong>Exemple d'utilisation :</strong></p>
+<div class="code-block" data-lang="bash" data-lines="15">
+  <div class="code-header">
+    <div class="code-meta"><span class="code-dots"><span></span><span></span><span></span></span><span
+        class="code-lang">BASH</span><span class="code-count">15 lignes</span></div>
+    <div class="code-actions"><button type="button" class="code-copy" aria-label="Copier le code">Copier</button></div>
+  </div>
+  <pre class="line-numbers"><code class="language-bash">&gt; réserver salle A demain à 14h
+[Vérification disponibilité...]
+[Salle A libre demain à 14h: OK]
+[Sauvegarde dans reservations.json]
+Bot: Réservation confirmée et enregistrée : Salle A, demain à 14h
+
+&gt; réserver salle A demain à 14h
+[Vérification disponibilité...]
+[CONFLIT: Salle A déjà réservée demain à 14h]
+Bot: Désolé, la salle A est déjà réservée demain à 14h. Choisissez une autre salle ou un autre horaire.
+
+&gt; /list
+Réservations enregistrées:
+&nbsp;1. Salle A - demain - 14h
+&nbsp;2. Salle B - lundi - 10h</code></pre>
+</div>
+<p><strong>Conseils :</strong></p>
+<ul>
+  <li>Utilisez le module <code>json</code> pour sauvegarder/charger</li>
+  <li>Structure : <code>[{"salle": "A", "date": "demain", "heure": "14h"}, ...]</code></li>
+  <li>Fonctions : <code>load_data()</code>, <code>save_data()</code>, <code>check_availability()</code></li>
+</ul>
+<p><strong>Fichier :</strong> Créez <code>data_manager.py</code> et modifiez <code>bot.py</code></p>
+<h1 data-section="info" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">ℹ</span><span class="section-label">Info</span></span><span
+    class="section-text">Ressources</span></h1>
+<ul>
+  <li><a href="https://docs.python.org/3/library/json.html">https://docs.python.org/3/library/json.html</a></li>
+</ul>
+<h1 data-section="exercise" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">➤</span><span class="section-label">Exercice</span></span><span class="section-text">Étape X :
+    Interface et documentation</span></h1>
+<p><strong>Objectif</strong> : Améliorer l'expérience utilisateur et documenter</p>
+<p>Finalisez votre bot avec une belle interface et une documentation complète.</p>
+<p>Le bot doit avoir :</p>
+<ul>
+  <li>Un message de bienvenue avec les commandes disponibles</li>
+  <li>Des réponses formatées (couleurs si possible)</li>
+  <li>Un mode verbose (affiche les étapes) activable avec <code>/debug</code></li>
+  <li>Un README.md complet</li>
+</ul>
+<p><strong>Exemple d'utilisation :</strong></p>
+<div class="code-block" data-lang="bash" data-lines="24">
+  <div class="code-header">
+    <div class="code-meta"><span class="code-dots"><span></span><span></span><span></span></span><span
+        class="code-lang">BASH</span><span class="code-count">24 lignes</span></div>
+    <div class="code-actions"><button type="button" class="code-copy" aria-label="Copier le code">Copier</button></div>
+  </div>
+  <pre class="line-numbers"><code class="language-bash">$ python bot.py
+
+╔═══════════════════════════════════════╗
+║&nbsp;&nbsp;&nbsp;ChatBot de Réservation v1.0&nbsp;&nbsp;&nbsp;&nbsp;║
+╚═══════════════════════════════════════╝
+
+Commandes disponibles:
+&nbsp;/help&nbsp;&nbsp;- Afficher l'aide
+&nbsp;/list&nbsp;&nbsp;- Liste des réservations
+&nbsp;/debug&nbsp;- Activer/désactiver le mode debug
+&nbsp;/reset&nbsp;- Réinitialiser le contexte
+&nbsp;/quit&nbsp;&nbsp;- Quitter
+
+Comment puis-je vous aider ?
+
+&gt; /debug
+Mode debug activé
+
+&gt; réserver demain 14h
+[DEBUG] Étape 1: ['reserver', 'demain', '14h']
+[DEBUG] Étape 2: ['reserver', 'demain', '14h']
+[DEBUG] Étape 3: Intent=RESERVATION (0.33)
+[DEBUG] Étape 4: Entities={date: 'demain', heure: '14h'}
+Bot: Quelle salle ? (A, B ou C)</code></pre>
+</div>
+<p><strong>README.md doit contenir :</strong></p>
+<ul>
+  <li>Description du projet</li>
+  <li>Fonctionnalités implémentées</li>
+  <li>Installation et lancement</li>
+  <li>Exemples d'utilisation</li>
+  <li>Architecture du code</li>
+  <li>Difficultés rencontrées et solutions</li>
+  <li>Améliorations possibles</li>
+</ul>
+<p><strong>Conseils :</strong></p>
+<ul>
+  <li>Module <code>colorama</code> pour les couleurs (optionnel)</li>
+  <li>Testez avec plusieurs utilisateurs</li>
+  <li>Incluez des captures d'écran dans le README</li>
+</ul>
+<h1 data-section="info" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">ℹ</span><span class="section-label">Info</span></span><span
+    class="section-text">Ressources</span></h1>
+<ul>
+  <li><a href="https://www.markdownguide.org/basic-syntax/">https://www.markdownguide.org/basic-syntax/</a></li>
+  <li><a href="https://pypi.org/project/colorama/">https://pypi.org/project/colorama/</a> (optionnel)</li>
+</ul>
+<h1 data-section="bonus" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">✶</span><span class="section-label">Bonus</span></span><span class="section-text">BONUS :
+    Commandes slash avancées</span></h1>
+<p>Ajoutez des commandes slash utiles :</p>
+<ul>
+  <li><code>/stats</code> : Statistiques d'utilisation (nombre de réservations, salles les plus demandées)</li>
+  <li><code>/cancel &lt;id&gt;</code> : Annuler une réservation par ID</li>
+  <li><code>/search &lt;critère&gt;</code> : Chercher des réservations</li>
+  <li><code>/export</code> : Exporter les réservations en CSV</li>
+</ul>
+<h1 data-section="bonus" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">✶</span><span class="section-label">Bonus</span></span><span class="section-text">BONUS :
+    Synonymes et variations</span></h1>
+<p>Créez un système de synonymes pour mieux comprendre :</p>
+<ul>
+  <li>"réserver" = "booking" = "prendre" = "book"</li>
+  <li>"annuler" = "cancel" = "supprimer" = "delete"</li>
+</ul>
+<p>Utilisez un dictionnaire de synonymes pour enrichir la détection d'intent.</p>
+<h1 data-section="bonus" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">✶</span><span class="section-label">Bonus</span></span><span class="section-text">BONUS :
+    Validation de dates</span></h1>
+<p>Améliorez l'extraction de dates :</p>
+<ul>
+  <li>Reconnaître "dans 2 jours", "la semaine prochaine"</li>
+  <li>Convertir en vraies dates (avec le module <code>datetime</code>)</li>
+  <li>Interdire les réservations dans le passé</li>
+</ul>
+<h1 data-section="info" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">ℹ</span><span class="section-label">Info</span></span><span
+    class="section-text">Ressources</span></h1>
+<ul>
+  <li><a href="https://docs.python.org/3/library/datetime.html">https://docs.python.org/3/library/datetime.html</a></li>
+</ul>
+<h1 data-section="bonus" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">✶</span><span class="section-label">Bonus</span></span><span class="section-text">BONUS :
+    Interface Discord/Slack</span></h1>
+<p>Connectez votre bot à Discord ou Slack pour le rendre accessible à plusieurs utilisateurs.</p>
+<p>Utilisez <code>discord.py</code> ou l'API Slack. Chaque utilisateur doit avoir son propre contexte.</p>
+<h1 data-section="info" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">ℹ</span><span class="section-label">Info</span></span><span
+    class="section-text">Ressources</span></h1>
+<ul>
+  <li>Discord : <a href="https://discordpy.readthedocs.io/">https://discordpy.readthedocs.io/</a></li>
+  <li>Slack : <a href="https://api.slack.com/">https://api.slack.com/</a></li>
+</ul>
+<h1 data-section="bonus" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">✶</span><span class="section-label">Bonus</span></span><span class="section-text">BONUS : Tests
+    unitaires</span></h1>
+<p>Écrivez des tests pour vos fonctions avec le module <code>unittest</code> :</p>
+<ul>
+  <li>Test de tokenization</li>
+  <li>Test de détection d'intent</li>
+  <li>Test d'extraction d'entités</li>
+  <li>Test de gestion de conflits</li>
+</ul>
+<h1 data-section="info" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">ℹ</span><span class="section-label">Info</span></span><span
+    class="section-text">Ressources</span></h1>
+<ul>
+  <li><a href="https://docs.python.org/3/library/unittest.html">https://docs.python.org/3/library/unittest.html</a></li>
+</ul>
+<h1 data-section="bonus" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">✶</span><span class="section-label">Bonus</span></span><span class="section-text">BONUS :
+    Analyse de sentiment simple</span></h1>
+<p>Ajoutez une détection de sentiment basique :</p>
+<ul>
+  <li>Liste de mots positifs (super, génial, merci, parfait...)</li>
+  <li>Liste de mots négatifs (nul, déçu, problème, erreur...)</li>
+  <li>Adapter le ton de la réponse selon le sentiment</li>
+</ul>
+<p><strong>Exemple :</strong></p>
+<div class="code-block" data-lang="" data-lines="7">
+  <div class="code-header">
+    <div class="code-meta"><span class="code-dots"><span></span><span></span><span></span></span><span
+        class="code-count">7 lignes</span></div>
+    <div class="code-actions"><button type="button" class="code-copy" aria-label="Copier le code">Copier</button></div>
+  </div>
+  <pre class="line-numbers"><code>&gt; Votre service est vraiment nul, ça ne marche jamais !
+[Sentiment: NÉGATIF (-2)]
+Bot: Je suis vraiment désolé que vous rencontriez des problèmes. Comment puis-je vous aider à résoudre cela ?
+
+&gt; Super merci beaucoup vous êtes géniaux !
+[Sentiment: POSITIF (+3)]
+Bot: Merci beaucoup ! Ravi de pouvoir vous aider ! 😊</code></pre>
+</div>
+<h1 data-section="bonus" class="section-title"><span class="section-pill"><span class="section-icon"
+      aria-hidden="true">✶</span><span class="section-label">Bonus</span></span><span class="section-text">BONUS : Logs
+    et historique</span></h1>
+<p>Sauvegardez toutes les conversations dans un fichier <code>logs.txt</code> pour analyser l'utilisation :</p>
+<ul>
+  <li>Quels intents sont les plus demandés</li>
+  <li>Quelles erreurs surviennent le plus</li>
+  <li>Temps de réponse moyen</li>
+</ul>
+</div>
+
+
+
+</body>
+
+</html>
